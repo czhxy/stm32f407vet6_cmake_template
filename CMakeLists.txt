@@ -8,20 +8,22 @@ project(stm32f4_template LANGUAGES C ASM)
 set(CMAKE_C_STANDARD 11)
 
 # 4.添加子目录
-add_subdirectory(app)
+add_subdirectory(config)
+add_subdirectory(hal)
+# add_subdirectory(application)
 # add_subdirectory(bsp)
-add_subdirectory(drivers)
+add_subdirectory(manager)
 
 # 5.创建固件可执行目标
 add_executable(firmware 
     boot/startup_stm32f40xx.s
-    drivers/cmsis/device/system_stm32f4xx.c
-    app/main.c
+    hal/cmsis/device/system_stm32f4xx.c
 )
 
-# 6.链接标准外设库
+# 6.链接库
 target_link_libraries(firmware PRIVATE 
-    spl
+    hal
+    manager
 )
 
 # 7.设置固件输出文件后缀
@@ -60,7 +62,7 @@ add_custom_command(
     COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:firmware> $<TARGET_FILE_DIR:firmware>/$<TARGET_FILE_BASE_NAME:firmware>.hex
     COMMAND ${CMAKE_SIZE} $<TARGET_FILE:firmware>
     COMMENT "<生成bin和hex文件,并打印固件大小>"
-    BYPRODUCTS # 不支持依赖目标属性的生成器表达式
+    BYPRODUCTS # 不支持依赖目标属性的生成器表达式，注意不能直接写${CMAKE_CURRENT_BINARY_DIR}，会造成循环依赖，要写具体的文件名
         ${CMAKE_CURRENT_BINARY_DIR}/firmware.bin
         ${CMAKE_CURRENT_BINARY_DIR}/firmware.hex
         ${CMAKE_CURRENT_BINARY_DIR}/firmware.map

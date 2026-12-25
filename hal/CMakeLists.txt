@@ -1,7 +1,7 @@
 # ==================================================
 # 1. 创建标准外设静态库
 # ==================================================
-add_library(spl STATIC
+add_library(hal STATIC
     src/stm32f4xx_rcc.c
     src/stm32f4xx_gpio.c
 )
@@ -9,7 +9,7 @@ add_library(spl STATIC
 # ==================================================
 # 2. 配置头文件搜索路径
 # ==================================================
-target_include_directories(spl PUBLIC
+target_include_directories(hal PUBLIC
     inc
     cmsis/core
     cmsis/device
@@ -18,8 +18,14 @@ target_include_directories(spl PUBLIC
 # ==================================================
 # 3. 配置芯片型号和标准外设库宏
 # ==================================================
-target_compile_definitions(spl PUBLIC
+target_compile_definitions(hal PUBLIC
     STM32F40_41xxx
     USE_STDPERIPH_DRIVER
-    HSE_VALUE=8000000U
+)
+
+# ==================================================
+# 4. 配置链接器搜索路径
+# ==================================================
+target_link_libraries(hal PUBLIC
+    config_board
 )
