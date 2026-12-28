@@ -11,7 +11,7 @@ set(CMAKE_C_STANDARD 11)
 add_subdirectory(config)
 add_subdirectory(hal)
 # add_subdirectory(application)
-# add_subdirectory(bsp)
+add_subdirectory(bsp)
 add_subdirectory(manager)
 
 # 5.创建固件可执行目标
