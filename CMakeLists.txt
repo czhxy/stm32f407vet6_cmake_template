@@ -10,6 +10,7 @@ set(CMAKE_C_STANDARD 11)
 # 4.添加子目录
 add_subdirectory(config)
 add_subdirectory(hal)
+add_subdirectory(middleware)
 # add_subdirectory(application)
 add_subdirectory(bsp)
 add_subdirectory(manager)
